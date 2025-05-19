@@ -8,7 +8,8 @@ I had to reinstall VisualStudio2017 after a computer crash. And now, my app that
 I've been using the broadFileSystemAccess capability in the Package Manifest, as per the instructions in the MS documentation:
 
 ``` 
-  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+ ...
+ xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
  IgnorableNamespaces="rescap uap mp desktop4 iot2">
 ```
 and
