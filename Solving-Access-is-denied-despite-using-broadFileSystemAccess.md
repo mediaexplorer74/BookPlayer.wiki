@@ -7,14 +7,21 @@ I had to reinstall VisualStudio2017 after a computer crash. And now, my app that
 
 I've been using the broadFileSystemAccess capability in the Package Manifest, as per the instructions in the MS documentation:
 
- xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+``` 
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
  IgnorableNamespaces="rescap uap mp desktop4 iot2">
+```
 and
-
+``` 
 <Capabilities>
 <rescap:Capability Name="broadFileSystemAccess" />
 </Capabilities>
-This worked no problem, but now I get an underlined rescap:Capability and the compile warning "The element 'Capabilities' in namespace 'http://schemas.microsoft.com/appx/manifest/foundation/windows10' has invalid child element 'Capability' in namespace .......
+``` 
+This worked no problem, but now I get an underlined rescap:Capability and the compile warning "The element 'Capabilities' in namespace 
+``` 
+'http://schemas.microsoft.com/appx/manifest/foundation/windows10' 
+``` 
+has invalid child element 'Capability' in namespace .......
 
 Since it's a warning, it compiles without a hickup. However, the application cannot access files (access denied) justa s if this manifest code wasn't there.
 
@@ -73,16 +80,10 @@ source: frustratingly debugging the application through trial and error
 
 Thanks microsoft for your excellent development environment, it really shows how much developers love developing your apps as your store is really flourishing in comparison to your competitors... oh wait..
 
-[Share](https://stackoverflow.com/a/58202369/14579783)
-[Edit](https://stackoverflow.com/posts/58202369/edit)
-Follow
-[edited Oct 2, 2019 at 13:52](https://stackoverflow.com/posts/58202369/revisions)
+
 answered Oct 2, 2019 at 13:17
 [JKennedy](https://stackoverflow.com/users/2987066/jkennedy)'s user avatar
 JKennedy
-18.8k2121 gold badges127127 silver badges214214 bronze badges
-[Add a comment](https://stackoverflow.com/questions/53518621/access-is-denied-despite-using-broadfilesystemaccess/57703368#)
-3
 
 Thank you for reporting this issue. It's a known issue in 1809. The relevant team is working on it.
 
@@ -90,6 +91,7 @@ Clint Rutkas has replied on this thread: [No user-consent prompt on first run of
 
 He suggested that we could use try/catch to catch this scenario:
 
+``` 
 try
 {
     StorageFile storageFile = await StorageFile.GetFileFromPathAsync(@"E:\Foo");
@@ -100,26 +102,22 @@ catch (Exception)
     // suggestion could be a message prompt
     await Launcher.LaunchUriAsync(new Uri("ms-settings:appsfeatures-app"));
 }
-[Share](https://stackoverflow.com/a/53533414/14579783)
-[Edit](https://stackoverflow.com/posts/53533414/edit)
-Follow
+``` 
 answered Nov 29, 2018 at 6:55
 [Xie Steven](https://stackoverflow.com/users/6782612/xie-steven)'s user avatar
-Xie Steven's user avatar
-Xie Steven
-8,63111 gold badge1010 silver badges2727 bronze badges
+
 UWP developing engineer
+
 [Xie Steven](https://stackoverflow.com/users/6782612/xie-steven)
-8,63111 gold badge1010 silver badges2727 bronze badges
-6
+
 UWP forces developers to be disciplined and explicit in the way we use the file system, but when we do it according to the rules and to the published documentation to the t, or does not work. What's wrong with that picture? – 
 [Francois Gagnon](https://stackoverflow.com/users/10297016/francois-gagnon)
  [CommentedNov 29, 2018 at 21:45 ](https://stackoverflow.com/questions/53518621/access-is-denied-despite-using-broadfilesystemaccess/57703368#comment93962671_53533414)
-3
+
 There is a reason why it was called a Disk Operating System back in the old days... it's kinda central to operating the machine.... – 
 [Francois Gagnon](https://stackoverflow.com/users/10297016/francois-gagnon)
  [CommentedNov 29, 2018 at 21:47](https://stackoverflow.com/questions/53518621/access-is-denied-despite-using-broadfilesystemaccess/57703368#comment93962723_53533414)
-3
+
 1 year on and still no fix. Thanks Microsoft – 
 [JKennedy](https://stackoverflow.com/users/2987066/jkennedy)
  [CommentedOct 2, 2019 at 13:47](https://stackoverflow.com/questions/53518621/access-is-denied-despite-using-broadfilesystemaccess/57703368#comment102783795_53533414)
@@ -130,20 +128,20 @@ You also need to allow your app access to the file system in Settings. This a sa
 
 ![image](https://github.com/user-attachments/assets/4db17b2f-4be4-4bb5-936b-ddd93813fc91)
 
-[Share](https://stackoverflow.com/a/57703368/14579783)
-[Edit](https://stackoverflow.com/posts/57703368/edit)
-Follow
 answered Aug 29, 2019 at 5:12
 [Zodman](https://stackoverflow.com/users/117797/zodman)'s user avatar
-Zodman
-4,03344 gold badges3535 silver badges4444 bronze badges
+
 Hummm.... let's see this....Thanks. I still fail to see why Microsoft is locking everything up that way in UWP while WPF allow you to access files without a problem. If they do this for security and I was a hacker, I'd develop in WPF instead.... what's the point! They make everything unnecessarily complicated with UWP. The end-result, for example, in their VR environment where they enforce UWP: people develop using Steam instead of their own Mixed Reality environment. – 
+
 [Francois Gagnon](https://stackoverflow.com/users/10297016/francois-gagnon)
  [CommentedAug 29, 2019 at 17:14 ](https://stackoverflow.com/questions/53518621/access-is-denied-despite-using-broadfilesystemaccess/57703368#comment101871928_57703368)
 UWP runs inside a container; a strictly controlled sandbox. WPF does not. Containers are much friendlier to the OS as they provide more protection to the user from rogue apps and enable advanced installation management scenarios (see MSIX). Unfortunately it places a little more demand on the developer. – 
+
 [Zodman](https://stackoverflow.com/users/117797/zodman)
+
  [CommentedAug 30, 2019 at 3:40](https://stackoverflow.com/questions/53518621/access-is-denied-despite-using-broadfilesystemaccess/57703368#comment101881627_57703368)
 As for the hacker use case, yes you would use WPF over UWP. In the far future however, even your WPF will be packaged in an MSIX installation, which forces you into an MSIX app container. You will have the same issues with broad file access. – 
+
 [Zodman](https://stackoverflow.com/users/117797/zodman)
  [CommentedAug 30, 2019 at 6:31](https://stackoverflow.com/questions/53518621/access-is-denied-despite-using-broadfilesystemaccess/57703368#comment101883897_57703368)
 
