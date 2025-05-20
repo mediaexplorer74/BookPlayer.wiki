@@ -2,6 +2,7 @@
 
 ## UWP case
 
+### Full path to special folder (library) Music
 _Привет, Deepseek. Подскажи, пожалуйста, как в UWP-приложении на языке C# узнать полный путь к специальной папке (библиотеке) Music? Ответ должен быть строкой типа C:\Users\Music..._
 
 Хорошо, пользователь спрашивает, как в UWP-приложении на C# получить полный путь к специальной папке Music. Мне нужно вспомнить, какие API доступны в UWP для доступа к файловой системе.
@@ -208,7 +209,10 @@ var folder = await picker.PickSingleFolderAsync();
 return folder?.Path ?? string.Empty;
 ```
 
-_Спасибо. Вариант var musicPath = Environment.GetFolderPath(Environment.SpecialFolder.MyMusic); выдал-таки полный маршрут (путь) к папке-библиотеке Music. Даальше мне нужно просканировать эту папку Music и отобрать mp3-файлы, а потом для каждого файла получить такие свойства, как название (Title), общее время звучания в часах-минутах-секундах (TotalTime), нарратор-озвучиватель (Narrator) и автор (Author). Буду рад твоей помощи._
+_Спасибо. Вариант var musicPath = Environment.GetFolderPath(Environment.SpecialFolder.MyMusic); выдал-таки полный маршрут (путь) к папке-библиотеке Music._ 
+
+### Music folder scanning (with supdirectories) and getting properties (tags) from each (every) mp3   
+_Deepseek, мне нужно просканировать эту папку Music и отобрать mp3-файлы, а потом для каждого файла получить такие свойства, как название (Title), общее время звучания в часах-минутах-секундах (TotalTime), нарратор-озвучиватель (Narrator) и автор (Author). Буду рад твоей помощи._
 
 Хорошо, пользователь получил путь к папке Music через Environment.GetFolderPath и теперь хочет сканировать её для поиска mp3-файлов и извлечения метаданных. Нужно помочь ему с этим.
 
