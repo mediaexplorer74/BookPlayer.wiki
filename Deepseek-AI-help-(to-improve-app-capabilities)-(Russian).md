@@ -211,7 +211,7 @@ return folder?.Path ?? string.Empty;
 
 _Спасибо. Вариант var musicPath = Environment.GetFolderPath(Environment.SpecialFolder.MyMusic); выдал-таки полный маршрут (путь) к папке-библиотеке Music._ 
 
-### Music folder scanning (with supdirectories) and getting properties (tags) from each (every) mp3   
+### Music folder scanning (with sub-directories) and getting properties (tags) from each (every) mp3   
 _Deepseek, мне нужно просканировать эту папку Music и отобрать mp3-файлы, а потом для каждого файла получить такие свойства, как название (Title), общее время звучания в часах-минутах-секундах (TotalTime), нарратор-озвучиватель (Narrator) и автор (Author). Буду рад твоей помощи._
 
 Хорошо, пользователь получил путь к папке Music через Environment.GetFolderPath и теперь хочет сканировать её для поиска mp3-файлов и извлечения метаданных. Нужно помочь ему с этим.
