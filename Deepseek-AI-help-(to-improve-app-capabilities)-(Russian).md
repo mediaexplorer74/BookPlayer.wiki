@@ -1,6 +1,6 @@
 # Deepseek AI help (to improve app capabilities)
 
-Multi-platform AudiobookPlayer (XF)
+## UWP case
 
 _Привет, Deepseek. Подскажи, пожалуйста, как в UWP-приложении на языке C# узнать полный путь к специальной папке (библиотеке) Music? Ответ должен быть строкой типа C:\Users\Music..._
 
@@ -379,7 +379,11 @@ foreach (var file in await query.GetFilesAsync())
 
 Это решение позволяет получить основные метаданные и работает с большинством MP3-файлов. Для обработки специфических тегов может потребоваться дополнительная настройка.
 
-_Вдохновляюще! Спасибо большое. Всё это работает! Deepseek, аппетит приходит во время еды, как говорится =) Решил я переделать uwp приложение в мультиплатформенное приложение на базе движка Xamarin Forms. Если ты владеешь Xamarin Forms, пожалуйста, переделай свой пример кода под солюшн из 3-х проектов: AudiobookPlayer (common part), AudiobookPlayer.iOS (iOS-specific part), AudiobookPlayer.UWP (UWP-specific part) and AudiobookPlayer.Droid (Android-specific part). Также я хотел бы расширить захардкоженное (hardcoded) "Environment.GetFolderPath(Environment.SpecialFolder.MyMusic)" в FolderPicker. Пожалуйста, используй DependencyService для реализации платформеннозависымых методов выбора директории._
+_Вдохновляюще! Спасибо большое. Всё это работает!_ 
+
+## Xamarin Forms case
+
+_Deepseek, аппетит приходит во время еды, как говорится =) Решил я переделать uwp приложение в мультиплатформенное приложение на базе движка Xamarin Forms. Если ты владеешь Xamarin Forms, пожалуйста, переделай свой пример кода под солюшн из 3-х проектов: AudiobookPlayer (common part), AudiobookPlayer.iOS (iOS-specific part), AudiobookPlayer.UWP (UWP-specific part) and AudiobookPlayer.Droid (Android-specific part). Также я хотел бы расширить захардкоженное (hardcoded) "Environment.GetFolderPath(Environment.SpecialFolder.MyMusic)" в FolderPicker. Пожалуйста, используй DependencyService для реализации платформеннозависымых методов выбора директории._
 _Хорошо, пользователь переходит с UWP на Xamarin Forms и хочет создать мультиплатформенное приложение. Нужно разделить код на три проекта: общий, iOS, Android и UWP. Также он хочет заменить хардкод пути к папке Music на использование FolderPicker через DependencyService._
 
 Первым делом, мне нужно вспомнить, как работает Xamarin Forms и DependencyService. DependencyService позволяет вызывать платформенно-зависимый код из общего проекта. Значит, нужно создать интерфейс в общем проекте, а затем реализовать его в каждом платформенном проекте.
